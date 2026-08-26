@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://d4gfx4q7oy7up"]
+
+[ext_resource type="Script" uid="uid://c7ho8f6lq4w8q" path="res://scenes/game_over.gd" id="1_v3hpu"]
+[ext_resource type="Texture2D" uid="uid://bghyj0k270bcj" path="res://assets/exit.png" id="1_wqhvx"]
+[ext_resource type="Texture2D" uid="uid://chpo4pclgegpn" path="res://assets/pisteet.png" id="2_irg28"]
+[ext_resource type="Texture2D" uid="uid://c2xcq64ct1vgw" path="res://assets/new_game.png" id="2_tbwuq"]
+[ext_resource type="Script" uid="uid://blrm7pda4o6am" path="res://scenes/button.gd" id="3_tbwuq"]
+[ext_resource type="Script" uid="uid://bil4o8vgyoixv" path="res://scenes/button_exit.gd" id="5_7m3ot"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hh6p0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_21fgb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kvnf5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0w401"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wsv0g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2nij5"]
+
+[node name="game_over" type="Control" unique_id=1241438656]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v3hpu")
+
+[node name="Control3" type="Control" parent="." unique_id=1465401512]
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Control3" unique_id=483759299]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.05
+anchor_bottom = 0.033
+offset_left = -35.0
+offset_top = 4.0
+offset_right = 334.0
+offset_bottom = 82.2
+texture = ExtResource("2_irg28")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="Control3" unique_id=863235086]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 117.0
+offset_right = 203.0
+offset_bottom = 187.0
+theme_override_colors/font_color = Color(0.047058824, 0.654902, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_font_sizes/font_size = 60
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="." unique_id=2113203019]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=127169580]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 290.0
+offset_right = 385.0
+offset_bottom = 385.0
+texture = ExtResource("2_tbwuq")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Button" type="Button" parent="Control" unique_id=1584963401]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 286.0
+offset_right = 390.0
+offset_bottom = 375.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hh6p0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_21fgb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_kvnf5")
+script = ExtResource("3_tbwuq")
+
+[node name="Control2" type="Control" parent="." unique_id=2085538842]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Control2" unique_id=299407443]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Button_exit" type="Button" parent="Control2" unique_id=1489356952]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 429.0
+offset_right = 331.0
+offset_bottom = 542.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0w401")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wsv0g")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2nij5")
+icon = ExtResource("1_wqhvx")
+script = ExtResource("5_7m3ot")
+
+[connection signal="pressed" from="Control/Button" to="Control/Button" method="_on_pressed"]
+[connection signal="pressed" from="Control2/Button_exit" to="Control2/Button_exit" method="_on_pressed"]
